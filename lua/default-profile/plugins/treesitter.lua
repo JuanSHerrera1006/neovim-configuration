@@ -1,29 +1,28 @@
 ---@diagnostic disable: missing-fields
 return {
 	"nvim-treesitter/nvim-treesitter",
-  branch = "master",
+	branch = "main",
 	event = { "BufReadPre", "BufNewFile" },
-	build = ":TSUpdate",
-	dependencies = {
-		"windwp/nvim-ts-autotag",
-	},
-  lazy = false,
-	config = function()
-		-- import nvim-treesitter plugin
-		local treesitter = require("nvim-treesitter.configs")
+	build = ":TSUpdateSync",
+	lazy = false,
 
-		-- configure treesitter
-		treesitter.setup({ -- enable syntax highlighting
+	dependencies = {
+		{
+			"windwp/nvim-ts-autotag",
+			opts = {},
+		},
+	},
+
+	config = function()
+		require("nvim-treesitter.config").setup({
 			highlight = {
 				enable = true,
 			},
-			-- enable indentation
-			indent = { enable = true },
-			-- enable autotagging (w/ nvim-ts-autotag plugin)
-			autotag = {
+
+			indent = {
 				enable = true,
 			},
-			-- ensure these language parsers are installed
+
 			ensure_installed = {
 				"json",
 				"javascript",
@@ -42,12 +41,12 @@ return {
 				"vimdoc",
 				"c",
 			},
+
 			incremental_selection = {
 				enable = true,
 				keymaps = {
 					init_selection = "<C-y>",
 					node_incremental = "<C-y>",
-					scope_incremental = false,
 					node_decremental = "<bs>",
 				},
 			},
